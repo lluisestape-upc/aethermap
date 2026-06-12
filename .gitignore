@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# Orbit local graph (regenerate with `orbit index`)
+*.duckdb
+
+# Node / visualizer tooling
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

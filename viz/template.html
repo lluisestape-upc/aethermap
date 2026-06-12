@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AetherMap — Blast-Radius Impact Map</title>
+<style>
+  :root {
+    --ink: #e8ecff;
+    --muted: #93a0c8;
+    --panel: rgba(12, 17, 38, 0.72);
+    --border: rgba(120, 140, 220, 0.22);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #05060c; }
+  body { color: var(--ink); font: 14px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  #stage { position: fixed; inset: 0; display: block; }
+  .panel {
+    position: fixed; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px; backdrop-filter: blur(8px);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.45);
+  }
+  #hud { top: 18px; left: 18px; max-width: 380px; }
+  #hud h1 { margin: 0 0 2px; font-size: 16px; letter-spacing: .3px; }
+  #hud h1 .glyph { color: #ffd479; }
+  #hud .sub { color: var(--muted); font-size: 12.5px; }
+  #hud .files { margin-top: 8px; font-size: 12.5px; }
+  #hud .files code { background: rgba(255,255,255,.06); padding: 1px 6px; border-radius: 6px; border: 1px solid var(--border); font-size: 12px; }
+  #risk { top: 18px; right: 18px; text-align: right; min-width: 210px; }
+  #risk .tier { font-size: 22px; font-weight: 700; letter-spacing: .5px; }
+  #risk .stats { color: var(--muted); font-size: 12.5px; margin-top: 6px; line-height: 1.7; }
+  #risk .stats b { color: var(--ink); font-weight: 600; }
+  #modlegend { bottom: 18px; left: 18px; font-size: 12px; max-width: 260px; }
+  #modlegend h2 { margin: 0 0 7px; font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); font-weight: 600; }
+  #modlegend .row { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+  #modlegend .sw { width: 11px; height: 11px; border-radius: 3px; box-shadow: 0 0 8px currentColor; flex: none; }
+  #modlegend .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #modlegend .ct { color: var(--muted); margin-left: auto; }
+  #modlegend .note { color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  #modlegend .note .ring { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #fff; vertical-align: -1px; margin-right: 3px; }
+  #modlegend .note .uring { display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 2px solid #ffb020; vertical-align: -1px; margin-right: 3px; }
+  #toolbar { position: fixed; bottom: 18px; right: 18px; display: flex; gap: 8px; align-items: center; }
+  #toolbar .panel { position: static; }
+  #toolbar .hint { color: var(--muted); font-size: 12px; }
+  #png, #sound { cursor: pointer; border: 1px solid var(--border); background: rgba(80,110,220,.18); color: var(--ink);
+         border-radius: 10px; padding: 8px 12px; font: inherit; font-size: 12.5px; }
+  #png:hover, #sound:hover { background: rgba(80,110,220,.34); }
+  #sound.playing { background: rgba(255,176,32,.3); border-color: rgba(255,176,32,.5); }
+  #tip { position: fixed; pointer-events: none; z-index: 9; max-width: 340px;
+         background: rgba(8,12,28,0.95); border: 1px solid var(--border); border-radius: 10px;
+         padding: 9px 11px; font-size: 12.5px; opacity: 0; transition: opacity .08s; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+  #tip .fqn { font-weight: 600; word-break: break-all; }
+  #tip .meta { color: var(--muted); margin-top: 3px; }
+  #tip .file { color: #9fd0ff; word-break: break-all; }
+  .empty { position: fixed; inset: 0; display: grid; place-items: center; color: var(--muted); }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<div id="hud" class="panel">
+  <h1><span class="glyph">🗺️</span> AetherMap</h1>
+  <div class="sub">Blast-radius impact map · GitLab Orbit Knowledge Graph</div>
+  <div class="files" id="files"></div>
+</div>
+
+<div id="risk" class="panel">
+  <div class="tier" id="tier">—</div>
+  <div class="stats" id="stats"></div>
+</div>
+
+<div id="modlegend" class="panel">
+  <h2>Modules in the blast radius</h2>
+  <div id="modrows"></div>
+  <div class="note"><span class="ring"></span> changed code · <span class="uring"></span> no test in radius · size ∝ how widely called</div>
+</div>
+
+<div id="toolbar">
+  <span class="panel hint">drag · scroll zoom · hover · <b>R</b> recenter</span>
+  <button id="sound" class="panel" title="Hear the blast radius (M)">♪ hear it</button>
+  <button id="png" class="panel" title="Download a PNG of the current view">⬇ PNG</button>
+</div>
+<div id="tip"></div>
+
+<script>
+const GRAPH = __GRAPH_DATA__;
+
+(function () {
+  "use strict";
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+  const tip = document.getElementById("tip");
+
+  if (!GRAPH || !GRAPH.nodes || !GRAPH.nodes.length) {
+    document.body.insertAdjacentHTML("beforeend", '<div class="empty">No impact graph to display.</div>');
+    return;
+  }
+
+  const TIER_COLORS = { CRITICAL: "#ff5468", HIGH: "#ff9f43", MEDIUM: "#ffd479", LOW: "#4dd07b" };
+  const PALETTE = ["#ff6b6b","#ffd93d","#6bcb77","#4d96ff","#c780fa","#ff9f43","#26d0ce","#f368e0",
+                   "#a3cb38","#5f86ff","#ff6f91","#00d2d3","#ffa801","#7bed9f","#eccc68","#70a1ff"];
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+  // ----- modules ---------------------------------------------------------
+  const moduleOf = (file) => {
+    const p = String(file || "?").split("/");
+    return p.length >= 2 ? p[0] + "/" + p[1] : (p[0] || "?");
+  };
+  const modCount = new Map();
+  for (const n of GRAPH.nodes) { const m = moduleOf(n.file); modCount.set(m, (modCount.get(m) || 0) + 1); }
+  const modsSorted = [...modCount.entries()].sort((a, b) => b[1] - a[1]);
+  const modColor = new Map();
+  modsSorted.forEach(([m], i) => modColor.set(m, PALETTE[i % PALETTE.length]));
+
+  // ----- degree / model --------------------------------------------------
+  const degree = new Map();
+  for (const e of GRAPH.edges) {
+    degree.set(e.source, (degree.get(e.source) || 0) + 1);
+    degree.set(e.target, (degree.get(e.target) || 0) + 1);
+  }
+  const maxDeg = Math.max(1, ...GRAPH.nodes.map((n) => degree.get(n.id) || 0));
+
+  const W0 = window.innerWidth, H0 = window.innerHeight;
+  const nodes = GRAPH.nodes.map((n) => {
+    const deg = degree.get(n.id) || 0;
+    const ring = n.seed ? 0 : n.depth;
+    const ang = (n.id * 2.399963229) % (Math.PI * 2);
+    const rad = 70 + ring * 150 + (Math.random() - 0.5) * 50;
+    const m = moduleOf(n.file);
+    return Object.assign({}, n, {
+      x: W0 / 2 + Math.cos(ang) * rad, y: H0 / 2 + Math.sin(ang) * rad,
+      vx: 0, vy: 0, deg, module: m, color: modColor.get(m),
+      r: (n.seed ? 14 : 5) + 10 * Math.sqrt(deg / maxDeg), pinned: false,
+    });
+  });
+  const byId = new Map(nodes.map((n) => [n.id, n]));
+  const edges = GRAPH.edges.map((e) => ({ s: byId.get(e.source), t: byId.get(e.target), kind: e.kind }))
+                           .filter((e) => e.s && e.t);
+  const neighbors = new Map(nodes.map((n) => [n.id, new Set()]));
+  for (const e of edges) { neighbors.get(e.s.id).add(e.t.id); neighbors.get(e.t.id).add(e.s.id); }
+
+  // ----- camera ----------------------------------------------------------
+  const cam = { x: 0, y: 0, scale: 1 };
+  let dpr = 1, VW = W0, VH = H0;
+  function resize() {
+    dpr = window.devicePixelRatio || 1; VW = window.innerWidth; VH = window.innerHeight;
+    canvas.width = VW * dpr; canvas.height = VH * dpr;
+    canvas.style.width = VW + "px"; canvas.style.height = VH + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resize); resize();
+  const toWorld = (px, py) => ({ x: (px - cam.x) / cam.scale, y: (py - cam.y) / cam.scale });
+  function fitView() {
+    let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+    for (const n of nodes) { a = Math.min(a, n.x - n.r); b = Math.min(b, n.y - n.r); c = Math.max(c, n.x + n.r); d = Math.max(d, n.y + n.r); }
+    const pad = 110, s = Math.min(VW / (c - a + pad), VH / (d - b + pad), 1.6);
+    cam.scale = isFinite(s) && s > 0 ? s : 1;
+    cam.x = VW / 2 - ((a + c) / 2) * cam.scale; cam.y = VH / 2 - ((b + d) / 2) * cam.scale;
+  }
+
+  // ----- force simulation (with per-module cohesion) ---------------------
+  const REPULSION = 5200, SPRING_LEN = 72, SPRING_K = 0.015, GRAVITY = 0.006, MODULE_PULL = 0.08, DAMP = 0.86;
+  let alpha = 1, centroids = {};
+  function computeCentroids() {
+    const sx = {}, sy = {}, ct = {};
+    for (const n of nodes) { const m = n.module; sx[m] = (sx[m] || 0) + n.x; sy[m] = (sy[m] || 0) + n.y; ct[m] = (ct[m] || 0) + 1; }
+    const c = {};
+    for (const m in ct) c[m] = { x: sx[m] / ct[m], y: sy[m] / ct[m], n: ct[m] };
+    return c;
+  }
+  function step() {
+    if (alpha < 0.02) return;
+    centroids = computeCentroids();
+    const cx = VW / 2, cy = VH / 2;
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        let dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy || 0.01;
+        if (d2 > 250000) continue;
+        const f = (REPULSION / d2) * alpha, d = Math.sqrt(d2), fx = (dx / d) * f, fy = (dy / d) * f;
+        a.vx += fx; a.vy += fy; b.vx -= fx; b.vy -= fy;
+      }
+    }
+    for (const e of edges) {
+      let dx = e.t.x - e.s.x, dy = e.t.y - e.s.y, d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+      const f = (d - SPRING_LEN) * SPRING_K * alpha, fx = (dx / d) * f, fy = (dy / d) * f;
+      e.s.vx += fx; e.s.vy += fy; e.t.vx -= fx; e.t.vy -= fy;
+    }
+    for (const n of nodes) {
+      n.vx += (cx - n.x) * GRAVITY * alpha; n.vy += (cy - n.y) * GRAVITY * alpha;
+      const c = centroids[n.module];
+      if (c) { n.vx += (c.x - n.x) * MODULE_PULL * alpha; n.vy += (c.y - n.y) * MODULE_PULL * alpha; }
+      if (n === dragNode || n.pinned) continue;
+      n.vx *= DAMP; n.vy *= DAMP; n.x += n.vx; n.y += n.vy;
+    }
+    alpha *= 0.986;
+  }
+
+  // ----- interaction -----------------------------------------------------
+  let hoverNode = null, dragNode = null, panning = false, last = { x: 0, y: 0 };
+  function pick(px, py) {
+    const w = toWorld(px, py); let best = null, bestD = Infinity;
+    for (const n of nodes) { const dx = n.x - w.x, dy = n.y - w.y, d = Math.hypot(dx, dy);
+      if (d < n.r + 6 / cam.scale && d < bestD) { best = n; bestD = d; } }
+    return best;
+  }
+  canvas.addEventListener("mousedown", (ev) => {
+    const n = pick(ev.clientX, ev.clientY);
+    if (n) { dragNode = n; n.pinned = true; alpha = Math.max(alpha, 0.5); } else panning = true;
+    last = { x: ev.clientX, y: ev.clientY };
+  });
+  window.addEventListener("mousemove", (ev) => {
+    if (dragNode) { const w = toWorld(ev.clientX, ev.clientY); dragNode.x = w.x; dragNode.y = w.y; dragNode.vx = dragNode.vy = 0; alpha = Math.max(alpha, 0.4); }
+    else if (panning) { cam.x += ev.clientX - last.x; cam.y += ev.clientY - last.y; last = { x: ev.clientX, y: ev.clientY }; }
+    else { hoverNode = pick(ev.clientX, ev.clientY); canvas.style.cursor = hoverNode ? "pointer" : "grab"; showTip(ev, hoverNode); }
+  });
+  window.addEventListener("mouseup", () => { if (dragNode) dragNode.pinned = false; dragNode = null; panning = false; });
+  canvas.addEventListener("wheel", (ev) => {
+    ev.preventDefault();
+    const factor = Math.exp(-ev.deltaY * 0.0012), w = toWorld(ev.clientX, ev.clientY);
+    cam.scale = Math.max(0.15, Math.min(5, cam.scale * factor));
+    cam.x = ev.clientX - w.x * cam.scale; cam.y = ev.clientY - w.y * cam.scale;
+  }, { passive: false });
+  window.addEventListener("keydown", (ev) => {
+    if (ev.key === "r" || ev.key === "R") { fitView(); alpha = Math.max(alpha, 0.4); }
+    if (ev.key === "p" || ev.key === "P") exportPNG();
+    if (ev.key === "m" || ev.key === "M") playRadius();
+  });
+  canvas.addEventListener("dblclick", () => fitView());
+
+  function showTip(ev, n) {
+    if (!n) { tip.style.opacity = 0; return; }
+    tip.innerHTML = '<div class="fqn">' + esc(n.fqn || n.label) + "</div>" +
+      '<div class="meta">' + esc(n.type) + " · " + esc(n.module) + " · depth " + n.depth +
+      " · " + n.deg + " links" + (n.test ? " · test" : "") + "</div>" +
+      '<div class="file">' + esc(n.file) + "</div>";
+    tip.style.opacity = 1;
+    tip.style.left = Math.min(ev.clientX + 16, VW - tip.offsetWidth - 10) + "px";
+    tip.style.top = Math.min(ev.clientY + 16, VH - tip.offsetHeight - 10) + "px";
+  }
+
+  // ----- render ----------------------------------------------------------
+  function bg() {
+    const g = ctx.createRadialGradient(VW / 2, 0, 0, VW / 2, 0, Math.hypot(VW, VH));
+    g.addColorStop(0, "#0b1022"); g.addColorStop(0.7, "#070a16"); g.addColorStop(1, "#05060c");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+  }
+  function arrow(s, t, col, alphaV) {
+    const dx = t.x - s.x, dy = t.y - s.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+    const tx = t.x - ux * (t.r + 1.5), ty = t.y - uy * (t.r + 1.5), a = 7 / cam.scale;
+    const bx = tx - ux * a, by = ty - uy * a, px = -uy, py = ux;
+    ctx.globalAlpha = alphaV; ctx.fillStyle = col;
+    ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(bx + px * a * 0.55, by + py * a * 0.55);
+    ctx.lineTo(bx - px * a * 0.55, by - py * a * 0.55); ctx.closePath(); ctx.fill();
+  }
+  function draw() {
+    step();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    bg();
+    ctx.save(); ctx.translate(cam.x, cam.y); ctx.scale(cam.scale, cam.scale);
+    const hi = hoverNode ? neighbors.get(hoverNode.id) : null;
+
+    // module hulls (soft colored clouds)
+    const radius = {};
+    for (const n of nodes) { const c = centroids[n.module]; if (!c) continue;
+      const dd = Math.hypot(n.x - c.x, n.y - c.y); radius[n.module] = Math.max(radius[n.module] || 0, dd); }
+    for (const m in centroids) {
+      const c = centroids[m]; if (c.n < 3) continue;
+      const rr = (radius[m] || 40) + 60;
+      const g = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, rr);
+      g.addColorStop(0, modColor.get(m) + "26"); g.addColorStop(1, modColor.get(m) + "00");
+      ctx.globalAlpha = hoverNode ? 0.5 : 1; ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(c.x, c.y, rr, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // edges
+    ctx.lineWidth = 1 / cam.scale;
+    for (const e of edges) {
+      const active = hoverNode && (e.s === hoverNode || e.t === hoverNode);
+      if (hoverNode && !active) { ctx.globalAlpha = 0.04; ctx.strokeStyle = "#43507a"; }
+      else if (active) { ctx.globalAlpha = 0.95; ctx.strokeStyle = e.t.color; }
+      else { ctx.globalAlpha = 0.14; ctx.strokeStyle = "#5566aa"; }
+      ctx.beginPath(); ctx.moveTo(e.s.x, e.s.y); ctx.lineTo(e.t.x, e.t.y); ctx.stroke();
+      if (active || cam.scale > 1.4) arrow(e.s, e.t, active ? e.t.color : "#7385bb", active ? 0.95 : 0.4);
+    }
+    ctx.globalAlpha = 1;
+
+    // nodes
+    const t = performance.now() / 1000;
+    for (const n of nodes) {
+      const dimmed = hoverNode && n !== hoverNode && !(hi && hi.has(n.id));
+      let pulse = n.seed ? 1 + 0.12 * Math.sin(t * 2.2) : 1;
+      if (playStart > 0) {
+        const pt = (performance.now() - playStart) / 1000 - n.depth * RING_DT;
+        if (pt > 0 && pt < 0.6) pulse += 0.55 * Math.sin(Math.PI * pt / 0.6);
+        if (performance.now() - playStart > playDur) playStart = -1;
+      }
+      const r = n.r * pulse;
+      ctx.globalAlpha = dimmed ? 0.18 : 1;
+      const g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 2.3);
+      g.addColorStop(0, n.color); g.addColorStop(0.5, n.color + "80"); g.addColorStop(1, n.color + "00");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(n.x, n.y, r * 2.3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = n.color; ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, Math.PI * 2); ctx.fill();
+      if (n.seed) { ctx.lineWidth = 2.5 / cam.scale; ctx.strokeStyle = "#fff"; ctx.beginPath(); ctx.arc(n.x, n.y, r + 3, 0, Math.PI * 2); ctx.stroke(); }
+      if (n.test) { ctx.lineWidth = 1.4 / cam.scale; ctx.strokeStyle = "#ffffffaa"; ctx.setLineDash([3 / cam.scale, 3 / cam.scale]); ctx.beginPath(); ctx.arc(n.x, n.y, r + 2, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); }
+      if (n.untested && !n.seed) { ctx.lineWidth = 1.6 / cam.scale; ctx.strokeStyle = "#ffb020"; ctx.beginPath(); ctx.arc(n.x, n.y, r + 2.5, 0, Math.PI * 2); ctx.stroke(); }
+    }
+
+    // labels for seeds, hubs, and the hovered node
+    ctx.globalAlpha = 1; ctx.font = (12 / cam.scale) + "px -apple-system, Segoe UI, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    for (const n of nodes) {
+      if (!n.seed && n.deg < maxDeg * 0.5 && n !== hoverNode) continue;
+      const dimmed = hoverNode && n !== hoverNode && !(hi && hi.has(n.id));
+      ctx.globalAlpha = dimmed ? 0.18 : 0.96; ctx.lineWidth = 3 / cam.scale; ctx.strokeStyle = "rgba(5,6,12,.92)";
+      ctx.strokeText(n.label, n.x, n.y - n.r - 8 / cam.scale);
+      ctx.fillStyle = "#eef1ff"; ctx.fillText(n.label, n.x, n.y - n.r - 8 / cam.scale);
+    }
+    ctx.restore();
+    requestAnimationFrame(draw);
+  }
+
+  function exportPNG() {
+    const link = document.createElement("a");
+    link.download = "aethermap-impact.png"; link.href = canvas.toDataURL("image/png"); link.click();
+  }
+  document.getElementById("png").addEventListener("click", exportPNG);
+
+  // ----- sonification: hear the blast radius -----------------------------
+  // The map plays as an outward ripple: the changed code sounds first, then
+  // each call-depth ring as a chord. Risk tier picks root & mode (CRITICAL is
+  // low and minor), module picks the scale degree, node size sets velocity.
+  const RING_DT = 0.45, PENTA_MAJ = [0, 2, 4, 7, 9], PENTA_MIN = [0, 3, 5, 7, 10];
+  const modIndexMap = new Map(modsSorted.map(([m], i) => [m, i]));
+  let audioCtx = null, playStart = -1, playDur = 0;
+  function playRadius() {
+    try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const riskTier = (GRAPH.meta && GRAPH.meta.risk && GRAPH.meta.risk.tier) || "MEDIUM";
+    const scale = (riskTier === "CRITICAL" || riskTier === "HIGH") ? PENTA_MIN : PENTA_MAJ;
+    const root = { CRITICAL: 110, HIGH: 146.83, MEDIUM: 196, LOW: 220 }[riskTier] || 164.81;
+    const t0 = audioCtx.currentTime + 0.06;
+    const master = audioCtx.createGain(); master.gain.value = 0.13; master.connect(audioCtx.destination);
+    const byDepth = new Map();
+    for (const n of nodes) { if (!byDepth.has(n.depth)) byDepth.set(n.depth, []); byDepth.get(n.depth).push(n); }
+    let maxT = 0;
+    for (const [d, ring] of [...byDepth.entries()].sort((a, b) => a[0] - b[0])) {
+      const picks = ring.slice().sort((a, b) => b.deg - a.deg).slice(0, d === 0 ? ring.length : 12);
+      picks.forEach((n, i) => {
+        const t = t0 + d * RING_DT + (d === 0 ? 0 : (i % 6) * 0.05);
+        const deg = scale[(modIndexMap.get(n.module) || 0) % scale.length];
+        const oct = d === 0 ? 0 : Math.min(2, Math.ceil(d / 2));
+        const f = root * Math.pow(2, (deg + 12 * oct) / 12) * (n.seed ? 0.5 : 1);
+        const dur = n.seed ? 1.6 : 0.7;
+        const g = audioCtx.createGain();
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(n.seed ? 0.85 : 0.1 + 0.4 * Math.min(1, n.r / 22), t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        const o1 = audioCtx.createOscillator(); o1.type = n.seed ? "triangle" : "sine"; o1.frequency.value = f;
+        const o2 = audioCtx.createOscillator(); o2.type = "sine"; o2.frequency.value = f * 1.006;
+        const g2 = audioCtx.createGain(); g2.gain.value = 0.35;
+        o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(master);
+        o1.start(t); o1.stop(t + dur + 0.05); o2.start(t); o2.stop(t + dur + 0.05);
+        maxT = Math.max(maxT, d * RING_DT + dur);
+      });
+    }
+    playStart = performance.now() + 60; playDur = (maxT + 0.3) * 1000;
+    const btn = document.getElementById("sound");
+    btn.classList.add("playing");
+    setTimeout(() => btn.classList.remove("playing"), playDur);
+  }
+  document.getElementById("sound").addEventListener("click", playRadius);
+
+  // ----- HUD + legend ----------------------------------------------------
+  const meta = GRAPH.meta || {}, risk = meta.risk || {};
+  document.getElementById("files").innerHTML = "Changed: " + (meta.changed_files || []).map((f) => "<code>" + esc(f) + "</code>").join(" ");
+  const tierEl = document.getElementById("tier");
+  tierEl.textContent = (risk.tier || "—") + (risk.tier ? " risk" : "");
+  tierEl.style.color = TIER_COLORS[risk.tier] || "#e8ecff";
+  const srcFiles = new Set(nodes.filter((n) => !n.test).map((n) => n.file)).size;
+  let stats = "<b>" + (meta.downstream_defs ?? "—") + "</b> downstream defs<br>across <b>" + srcFiles +
+    "</b> source files<br>up to <b>" + (meta.max_depth ?? "—") + "</b> call-levels deep";
+  if (meta.untested_defs) stats += "<br><span style='color:#ffb020'><b>" + meta.untested_defs + "</b> defs with no test in radius</span>";
+  if (meta.capped) stats += "<br><span style='color:#ffd479'>showing " + meta.shown_defs + " of " + meta.impacted_defs + "</span>";
+  document.getElementById("stats").innerHTML = stats;
+  document.getElementById("modrows").innerHTML = modsSorted.slice(0, 8).map(([m, c]) =>
+    '<div class="row"><span class="sw" style="color:' + modColor.get(m) + ';background:' + modColor.get(m) + '"></span>' +
+    '<span class="nm">' + esc(m) + '</span><span class="ct">' + c + "</span></div>").join("") +
+    (modsSorted.length > 8 ? '<div class="row" style="color:var(--muted)">+' + (modsSorted.length - 8) + " more modules</div>" : "");
+
+  // ----- debug / scripting API (for capturing stills) --------------------
+  window.aether = {
+    nodes, edges, get cam() { return cam; },
+    recenter() { fitView(); alpha = Math.max(alpha, 0.3); },
+    freeze() { alpha = 0; },
+    find(q) { return nodes.find((n) => n.label === q) || nodes.find((n) => n.fqn && n.fqn.includes(q)) || null; },
+    hover(q) { hoverNode = this.find(q); return !!hoverNode; },
+    clearHover() { hoverNode = null; },
+    zoomTo(q, scale) { const n = this.find(q); if (!n) return false; cam.scale = scale || 2.2; cam.x = VW / 2 - n.x * cam.scale; cam.y = VH / 2 - n.y * cam.scale; hoverNode = n; return true; },
+    exportPNG,
+    play: playRadius,
+  };
+
+  fitView();
+  requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>

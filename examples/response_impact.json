@@ -1,0 +1,1521 @@
+{
+  "nodes": [
+    {
+      "id": 0,
+      "label": "handle_401",
+      "fqn": "src.requests.auth.HTTPDigestAuth.handle_401",
+      "file": "src/requests/auth.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 1,
+      "label": "test_respect_proxy_env_on_send_with_redirects",
+      "fqn": "tests.test_requests.TestRequests.test_respect_proxy_env_on_send_with_redirects",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 2,
+      "label": "patch",
+      "fqn": "src.requests.sessions.Session.patch",
+      "file": "src/requests/sessions.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 3,
+      "label": "test_prepared_request_with_hook_is_pickleable",
+      "fqn": "tests.test_requests.TestRequests.test_prepared_request_with_hook_is_pickleable",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 4,
+      "label": "test_redirect_with_wrong_gzipped_header",
+      "fqn": "tests.test_requests.TestRequests.test_redirect_with_wrong_gzipped_header",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 5,
+      "label": "test_env_cert_bundles",
+      "fqn": "tests.test_requests.TestRequests.test_env_cert_bundles",
+      "file": "tests/test_requests.py",
+      "type": "DecoratedMethod",
+      "depth": 3,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 6,
+      "label": "get_redirect_target",
+      "fqn": "src.requests.sessions.SessionRedirectMixin.get_redirect_target",
+      "file": "src/requests/sessions.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": false
+    },
+    {
+      "id": 7,
+      "label": "get_unicode_from_response",
+      "fqn": "src.requests.utils.get_unicode_from_response",
+      "file": "src/requests/utils.py",
+      "type": "Function",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 8,
+      "label": "merge_environment_settings",
+      "fqn": "src.requests.sessions.Session.merge_environment_settings",
+      "file": "src/requests/sessions.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": false,
+      "untested": false
+    },
+    {
+      "id": 9,
+      "label": "test_proxy_authorization_preserved_on_request",
+      "fqn": "tests.test_requests.TestRequests.test_proxy_authorization_preserved_on_request",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 10,
+      "label": "test_non_prepared_request_error",
+      "fqn": "tests.test_requests.TestRequests.test_non_prepared_request_error",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 11,
+      "label": "iter_lines",
+      "fqn": "src.requests.models.Response.iter_lines",
+      "file": "src/requests/models.py",
+      "type": "Method",
+      "depth": 3,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 12,
+      "label": "send",
+      "fqn": "src.requests.adapters.BaseAdapter.send",
+      "file": "src/requests/adapters.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 13,
+      "label": "test_different_connection_pool_for_tls_settings_verify_bundle_expired_cert",
+      "fqn": "tests.test_requests.TestPreparingURLs.test_different_connection_pool_for_tls_settings_verify_bundle_expired_cert",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 14,
+      "label": "test_headers_on_session_with_None_are_not_sent",
+      "fqn": "tests.test_requests.TestRequests.test_headers_on_session_with_None_are_not_sent",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 4,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 15,
+      "label": "head",
+      "fqn": "src.requests.api.head",
+      "file": "src/requests/api.py",
+      "type": "Function",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 16,
+      "label": "request",
+      "fqn": "src.requests.sessions.Session.request",
+      "file": "src/requests/sessions.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": false
+    },
+    {
+      "id": 17,
+      "label": "test_header_remove_is_case_insensitive",
+      "fqn": "tests.test_requests.TestRequests.test_header_remove_is_case_insensitive",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 18,
+      "label": "test_manual_redirect_with_partial_body_read",
+      "fqn": "tests.test_requests.TestRequests.test_manual_redirect_with_partial_body_read",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 19,
+      "label": "head",
+      "fqn": "src.requests.sessions.Session.head",
+      "file": "src/requests/sessions.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 20,
+      "label": "test_respect_proxy_env_on_send_self_prepared_request",
+      "fqn": "tests.test_requests.TestRequests.test_respect_proxy_env_on_send_self_prepared_request",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 21,
+      "label": "build_response",
+      "fqn": "src.requests.adapters.HTTPAdapter.build_response",
+      "file": "src/requests/adapters.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 22,
+      "label": "send",
+      "fqn": "src.requests.adapters.HTTPAdapter.send",
+      "file": "src/requests/adapters.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 23,
+      "label": "patch",
+      "fqn": "src.requests.api.patch",
+      "file": "src/requests/api.py",
+      "type": "Function",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 24,
+      "label": "stream_decode_response_unicode",
+      "fqn": "src.requests.utils.stream_decode_response_unicode",
+      "file": "src/requests/utils.py",
+      "type": "Function",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": false
+    },
+    {
+      "id": 25,
+      "label": "test_respect_proxy_env_on_send_session_prepared_request",
+      "fqn": "tests.test_requests.TestRequests.test_respect_proxy_env_on_send_session_prepared_request",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 26,
+      "label": "test_request_with_bytestring_host",
+      "fqn": "tests.test_requests.TestRequests.test_request_with_bytestring_host",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 27,
+      "label": "test_params_original_order_is_preserved_by_default",
+      "fqn": "tests.test_requests.TestRequests.test_params_original_order_is_preserved_by_default",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 4,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 28,
+      "label": "post",
+      "fqn": "src.requests.api.post",
+      "file": "src/requests/api.py",
+      "type": "Function",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 29,
+      "label": "handle_redirect",
+      "fqn": "src.requests.auth.HTTPDigestAuth.handle_redirect",
+      "file": "src/requests/auth.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 30,
+      "label": "dispatch_hook",
+      "fqn": "src.requests.hooks.dispatch_hook",
+      "file": "src/requests/hooks.py",
+      "type": "Function",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": false
+    },
+    {
+      "id": 31,
+      "label": "get",
+      "fqn": "src.requests.sessions.Session.get",
+      "file": "src/requests/sessions.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": false
+    },
+    {
+      "id": 32,
+      "label": "put",
+      "fqn": "src.requests.sessions.Session.put",
+      "file": "src/requests/sessions.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 33,
+      "label": "test_unicode_method_name_with_request_object",
+      "fqn": "tests.test_requests.TestRequests.test_unicode_method_name_with_request_object",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 34,
+      "label": "request",
+      "fqn": "src.requests.api.request",
+      "file": "src/requests/api.py",
+      "type": "Function",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 35,
+      "label": "send",
+      "fqn": "src.requests.sessions.SessionRedirectMixin.send",
+      "file": "src/requests/sessions.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 36,
+      "label": "rebuild_method",
+      "fqn": "src.requests.sessions.SessionRedirectMixin.rebuild_method",
+      "file": "src/requests/sessions.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": false
+    },
+    {
+      "id": 37,
+      "label": "options",
+      "fqn": "src.requests.sessions.Session.options",
+      "file": "src/requests/sessions.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 38,
+      "label": "iter_content",
+      "fqn": "src.requests.models.Response.iter_content",
+      "file": "src/requests/models.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": false,
+      "untested": false
+    },
+    {
+      "id": 39,
+      "label": "merge_hooks",
+      "fqn": "src.requests.sessions.merge_hooks",
+      "file": "src/requests/sessions.py",
+      "type": "Function",
+      "depth": 2,
+      "seed": false,
+      "test": false,
+      "untested": false
+    },
+    {
+      "id": 40,
+      "label": "test_cookielib_cookiejar_on_redirect",
+      "fqn": "tests.test_requests.TestRequests.test_cookielib_cookiejar_on_redirect",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 41,
+      "label": "test_respect_proxy_env_on_get",
+      "fqn": "tests.test_requests.TestRequests.test_respect_proxy_env_on_get",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 42,
+      "label": "test_hook_receives_request_arguments",
+      "fqn": "tests.test_requests.TestRequests.test_hook_receives_request_arguments",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 43,
+      "label": "test_fixes_1329",
+      "fqn": "tests.test_requests.TestRequests.test_fixes_1329",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 44,
+      "label": "test_headers_preserve_order",
+      "fqn": "tests.test_requests.TestRequests.test_headers_preserve_order",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 4,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 45,
+      "label": "test_session_hooks_are_used_with_no_request_hooks",
+      "fqn": "tests.test_requests.TestRequests.test_session_hooks_are_used_with_no_request_hooks",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 4,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 46,
+      "label": "options",
+      "fqn": "src.requests.api.options",
+      "file": "src/requests/api.py",
+      "type": "Function",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 47,
+      "label": "test_different_connection_pool_for_tls_settings_verify_True",
+      "fqn": "tests.test_requests.TestPreparingURLs.test_different_connection_pool_for_tls_settings_verify_True",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 48,
+      "label": "test_different_connection_pool_for_mtls_settings",
+      "fqn": "tests.test_requests.TestPreparingURLs.test_different_connection_pool_for_mtls_settings",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 49,
+      "label": "content",
+      "fqn": "src.requests.models.Response.content",
+      "file": "src/requests/models.py",
+      "type": "DecoratedMethod",
+      "depth": 3,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 50,
+      "label": "test_response_decode_unicode",
+      "fqn": "tests.test_requests.TestRequests.test_response_decode_unicode",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 3,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 51,
+      "label": "test_response_chunk_size_type",
+      "fqn": "tests.test_requests.TestRequests.test_response_chunk_size_type",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 3,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 52,
+      "label": "test_prepare_request_with_bytestring_url",
+      "fqn": "tests.test_requests.TestRequests.test_prepare_request_with_bytestring_url",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 4,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 53,
+      "label": "send",
+      "fqn": "src.requests.sessions.Session.send",
+      "file": "src/requests/sessions.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": false
+    },
+    {
+      "id": 54,
+      "label": "test_urllib3_pool_connection_closed",
+      "fqn": "tests.test_requests.test_urllib3_pool_connection_closed",
+      "file": "tests/test_requests.py",
+      "type": "Function",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 55,
+      "label": "test_HTTP_200_OK_GET_ALTERNATIVE",
+      "fqn": "tests.test_requests.TestRequests.test_HTTP_200_OK_GET_ALTERNATIVE",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 56,
+      "label": "test_transfer_enc_removal_on_redirect",
+      "fqn": "tests.test_requests.TestRequests.test_transfer_enc_removal_on_redirect",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 57,
+      "label": "test_respect_proxy_env_on_request",
+      "fqn": "tests.test_requests.TestRequests.test_respect_proxy_env_on_request",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 58,
+      "label": "test_prepared_request_with_file_is_pickleable",
+      "fqn": "tests.test_requests.TestRequests.test_prepared_request_with_file_is_pickleable",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 59,
+      "label": "test_params_are_merged_case_sensitive",
+      "fqn": "tests.test_requests.TestRequests.test_params_are_merged_case_sensitive",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 60,
+      "label": "test_urllib3_retries",
+      "fqn": "tests.test_requests.test_urllib3_retries",
+      "file": "tests/test_requests.py",
+      "type": "Function",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 61,
+      "label": "test_different_connection_pool_for_tls_settings_verify_bundle_unexpired_cert",
+      "fqn": "tests.test_requests.TestPreparingURLs.test_different_connection_pool_for_tls_settings_verify_bundle_unexpired_cert",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 62,
+      "label": "Response",
+      "fqn": "src.requests.models.Response",
+      "file": "src/requests/models.py",
+      "type": "Class",
+      "depth": 0,
+      "seed": true,
+      "test": false,
+      "untested": false
+    },
+    {
+      "id": 63,
+      "label": "get",
+      "fqn": "src.requests.api.get",
+      "file": "src/requests/api.py",
+      "type": "Function",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 64,
+      "label": "resolve_redirects",
+      "fqn": "src.requests.sessions.SessionRedirectMixin.resolve_redirects",
+      "file": "src/requests/sessions.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": false
+    },
+    {
+      "id": 65,
+      "label": "rebuild_auth",
+      "fqn": "src.requests.sessions.SessionRedirectMixin.rebuild_auth",
+      "file": "src/requests/sessions.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": false
+    },
+    {
+      "id": 66,
+      "label": "post",
+      "fqn": "src.requests.sessions.Session.post",
+      "file": "src/requests/sessions.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 67,
+      "label": "test_header_and_body_removal_on_redirect",
+      "fqn": "tests.test_requests.TestRequests.test_header_and_body_removal_on_redirect",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 68,
+      "label": "test_prepared_request_hook",
+      "fqn": "tests.test_requests.TestRequests.test_prepared_request_hook",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 69,
+      "label": "__iter__",
+      "fqn": "src.requests.models.Response.__iter__",
+      "file": "src/requests/models.py",
+      "type": "Method",
+      "depth": 3,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 70,
+      "label": "test_iter_content_wraps_exceptions",
+      "fqn": "tests.test_requests.TestRequests.test_iter_content_wraps_exceptions",
+      "file": "tests/test_requests.py",
+      "type": "DecoratedMethod",
+      "depth": 3,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 71,
+      "label": "put",
+      "fqn": "src.requests.api.put",
+      "file": "src/requests/api.py",
+      "type": "Function",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 72,
+      "label": "delete",
+      "fqn": "src.requests.api.delete",
+      "file": "src/requests/api.py",
+      "type": "Function",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 73,
+      "label": "test_mixed_case_scheme_acceptable",
+      "fqn": "tests.test_requests.TestRequests.test_mixed_case_scheme_acceptable",
+      "file": "tests/test_requests.py",
+      "type": "DecoratedMethod",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 74,
+      "label": "delete",
+      "fqn": "src.requests.sessions.Session.delete",
+      "file": "src/requests/sessions.py",
+      "type": "Method",
+      "depth": 1,
+      "seed": false,
+      "test": false,
+      "untested": true
+    },
+    {
+      "id": 75,
+      "label": "test_prepared_from_session",
+      "fqn": "tests.test_requests.TestRequests.test_prepared_from_session",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 76,
+      "label": "test_prepared_request_is_pickleable",
+      "fqn": "tests.test_requests.TestRequests.test_prepared_request_is_pickleable",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 2,
+      "seed": false,
+      "test": true,
+      "untested": false
+    },
+    {
+      "id": 77,
+      "label": "prepare_request",
+      "fqn": "src.requests.sessions.Session.prepare_request",
+      "file": "src/requests/sessions.py",
+      "type": "Method",
+      "depth": 3,
+      "seed": false,
+      "test": false,
+      "untested": false
+    },
+    {
+      "id": 78,
+      "label": "test_session_hooks_are_overridden_by_request_hooks",
+      "fqn": "tests.test_requests.TestRequests.test_session_hooks_are_overridden_by_request_hooks",
+      "file": "tests/test_requests.py",
+      "type": "Method",
+      "depth": 4,
+      "seed": false,
+      "test": true,
+      "untested": false
+    }
+  ],
+  "edges": [
+    {
+      "source": 71,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 72,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 73,
+      "target": 53,
+      "kind": "CALLS"
+    },
+    {
+      "source": 71,
+      "target": 34,
+      "kind": "CALLS"
+    },
+    {
+      "source": 72,
+      "target": 34,
+      "kind": "CALLS"
+    },
+    {
+      "source": 21,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 22,
+      "target": 21,
+      "kind": "CALLS"
+    },
+    {
+      "source": 23,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 24,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 25,
+      "target": 53,
+      "kind": "CALLS"
+    },
+    {
+      "source": 26,
+      "target": 16,
+      "kind": "CALLS"
+    },
+    {
+      "source": 27,
+      "target": 77,
+      "kind": "CALLS"
+    },
+    {
+      "source": 21,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 22,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 23,
+      "target": 34,
+      "kind": "CALLS"
+    },
+    {
+      "source": 25,
+      "target": 77,
+      "kind": "CALLS"
+    },
+    {
+      "source": 19,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 20,
+      "target": 53,
+      "kind": "CALLS"
+    },
+    {
+      "source": 12,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 13,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 14,
+      "target": 77,
+      "kind": "CALLS"
+    },
+    {
+      "source": 15,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 16,
+      "target": 8,
+      "kind": "CALLS"
+    },
+    {
+      "source": 17,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 18,
+      "target": 64,
+      "kind": "CALLS"
+    },
+    {
+      "source": 19,
+      "target": 16,
+      "kind": "CALLS"
+    },
+    {
+      "source": 13,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 15,
+      "target": 34,
+      "kind": "CALLS"
+    },
+    {
+      "source": 16,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 18,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 16,
+      "target": 53,
+      "kind": "CALLS"
+    },
+    {
+      "source": 16,
+      "target": 77,
+      "kind": "CALLS"
+    },
+    {
+      "source": 34,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 35,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 36,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 37,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 38,
+      "target": 24,
+      "kind": "CALLS"
+    },
+    {
+      "source": 39,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 40,
+      "target": 64,
+      "kind": "CALLS"
+    },
+    {
+      "source": 41,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 42,
+      "target": 53,
+      "kind": "CALLS"
+    },
+    {
+      "source": 43,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 44,
+      "target": 77,
+      "kind": "CALLS"
+    },
+    {
+      "source": 45,
+      "target": 77,
+      "kind": "CALLS"
+    },
+    {
+      "source": 37,
+      "target": 16,
+      "kind": "CALLS"
+    },
+    {
+      "source": 39,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 40,
+      "target": 53,
+      "kind": "CALLS"
+    },
+    {
+      "source": 42,
+      "target": 77,
+      "kind": "CALLS"
+    },
+    {
+      "source": 53,
+      "target": 64,
+      "kind": "CALLS"
+    },
+    {
+      "source": 54,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 53,
+      "target": 64,
+      "kind": "CALLS"
+    },
+    {
+      "source": 53,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 53,
+      "target": 30,
+      "kind": "CALLS"
+    },
+    {
+      "source": 53,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 62,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 63,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 63,
+      "target": 34,
+      "kind": "CALLS"
+    },
+    {
+      "source": 28,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 29,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 30,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 31,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 32,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 33,
+      "target": 53,
+      "kind": "CALLS"
+    },
+    {
+      "source": 28,
+      "target": 34,
+      "kind": "CALLS"
+    },
+    {
+      "source": 30,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 31,
+      "target": 16,
+      "kind": "CALLS"
+    },
+    {
+      "source": 32,
+      "target": 16,
+      "kind": "CALLS"
+    },
+    {
+      "source": 33,
+      "target": 77,
+      "kind": "CALLS"
+    },
+    {
+      "source": 2,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 3,
+      "target": 53,
+      "kind": "CALLS"
+    },
+    {
+      "source": 4,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 5,
+      "target": 8,
+      "kind": "CALLS"
+    },
+    {
+      "source": 2,
+      "target": 16,
+      "kind": "CALLS"
+    },
+    {
+      "source": 55,
+      "target": 53,
+      "kind": "CALLS"
+    },
+    {
+      "source": 56,
+      "target": 64,
+      "kind": "CALLS"
+    },
+    {
+      "source": 57,
+      "target": 16,
+      "kind": "CALLS"
+    },
+    {
+      "source": 58,
+      "target": 53,
+      "kind": "CALLS"
+    },
+    {
+      "source": 59,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 60,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 61,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 56,
+      "target": 77,
+      "kind": "CALLS"
+    },
+    {
+      "source": 61,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 64,
+      "target": 6,
+      "kind": "CALLS"
+    },
+    {
+      "source": 65,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 66,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 67,
+      "target": 64,
+      "kind": "CALLS"
+    },
+    {
+      "source": 68,
+      "target": 53,
+      "kind": "CALLS"
+    },
+    {
+      "source": 69,
+      "target": 38,
+      "kind": "CALLS"
+    },
+    {
+      "source": 70,
+      "target": 38,
+      "kind": "CALLS"
+    },
+    {
+      "source": 64,
+      "target": 6,
+      "kind": "CALLS"
+    },
+    {
+      "source": 66,
+      "target": 16,
+      "kind": "CALLS"
+    },
+    {
+      "source": 67,
+      "target": 53,
+      "kind": "CALLS"
+    },
+    {
+      "source": 64,
+      "target": 65,
+      "kind": "CALLS"
+    },
+    {
+      "source": 67,
+      "target": 77,
+      "kind": "CALLS"
+    },
+    {
+      "source": 64,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 64,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 64,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 64,
+      "target": 53,
+      "kind": "CALLS"
+    },
+    {
+      "source": 64,
+      "target": 36,
+      "kind": "CALLS"
+    },
+    {
+      "source": 74,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 75,
+      "target": 53,
+      "kind": "CALLS"
+    },
+    {
+      "source": 76,
+      "target": 53,
+      "kind": "CALLS"
+    },
+    {
+      "source": 77,
+      "target": 39,
+      "kind": "CALLS"
+    },
+    {
+      "source": 78,
+      "target": 77,
+      "kind": "CALLS"
+    },
+    {
+      "source": 74,
+      "target": 16,
+      "kind": "CALLS"
+    },
+    {
+      "source": 75,
+      "target": 77,
+      "kind": "CALLS"
+    },
+    {
+      "source": 6,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 7,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 8,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 9,
+      "target": 16,
+      "kind": "CALLS"
+    },
+    {
+      "source": 10,
+      "target": 53,
+      "kind": "CALLS"
+    },
+    {
+      "source": 11,
+      "target": 38,
+      "kind": "CALLS"
+    },
+    {
+      "source": 46,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 47,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 48,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 49,
+      "target": 38,
+      "kind": "CALLS"
+    },
+    {
+      "source": 50,
+      "target": 38,
+      "kind": "CALLS"
+    },
+    {
+      "source": 51,
+      "target": 38,
+      "kind": "CALLS"
+    },
+    {
+      "source": 52,
+      "target": 77,
+      "kind": "CALLS"
+    },
+    {
+      "source": 46,
+      "target": 34,
+      "kind": "CALLS"
+    },
+    {
+      "source": 47,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 48,
+      "target": 31,
+      "kind": "CALLS"
+    },
+    {
+      "source": 0,
+      "target": 62,
+      "kind": "CALLS"
+    },
+    {
+      "source": 1,
+      "target": 53,
+      "kind": "CALLS"
+    },
+    {
+      "source": 0,
+      "target": 62,
+      "kind": "CALLS"
+    }
+  ],
+  "meta": {
+    "changed_files": [
+      "src/requests/models.py"
+    ],
+    "seed_defs": 1,
+    "impacted_defs": 79,
+    "downstream_defs": 78,
+    "max_depth": 4,
+    "shown_defs": 79,
+    "capped": false,
+    "untested_defs": 24,
+    "risk": {
+      "tier": "CRITICAL",
+      "score": 132,
+      "reasons": [
+        "78 downstream definitions across 7 source file(s)",
+        "impact propagates 4 call-levels deep",
+        "1 test file(s) already exercise this code"
+      ]
+    }
+  }
+}

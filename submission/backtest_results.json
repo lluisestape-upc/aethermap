@@ -1,0 +1,398 @@
+{
+  "summary": {
+    "regression": {
+      "n": 18,
+      "tier_counts": {
+        "LOW": 4,
+        "MEDIUM": 3,
+        "HIGH": 4,
+        "CRITICAL": 7
+      },
+      "pct_high_plus": 61,
+      "median_downstream": 25,
+      "mean_downstream": 55.1
+    },
+    "control": {
+      "n": 18,
+      "tier_counts": {
+        "LOW": 2,
+        "MEDIUM": 3,
+        "HIGH": 5,
+        "CRITICAL": 8
+      },
+      "pct_high_plus": 72,
+      "median_downstream": 39,
+      "mean_downstream": 162.7
+    }
+  },
+  "rows": {
+    "regression": [
+      {
+        "sha": "ea3a71c2d09f",
+        "tier": "HIGH",
+        "score": 90,
+        "downstream_defs": 48,
+        "src_files": 4,
+        "max_depth": 6,
+        "untested": 23,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "0246f478882c",
+        "tier": "CRITICAL",
+        "score": 317,
+        "downstream_defs": 221,
+        "src_files": 13,
+        "max_depth": 6,
+        "untested": 30,
+        "changed_py_files": 7
+      },
+      {
+        "sha": "c77573716a58",
+        "tier": "LOW",
+        "score": 6,
+        "downstream_defs": 0,
+        "src_files": 1,
+        "max_depth": 0,
+        "untested": 3,
+        "changed_py_files": 1
+      },
+      {
+        "sha": "175b04942afa",
+        "tier": "HIGH",
+        "score": 29,
+        "downstream_defs": 2,
+        "src_files": 4,
+        "max_depth": 1,
+        "untested": 6,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "9cf9c796be8d",
+        "tier": "CRITICAL",
+        "score": 85,
+        "downstream_defs": 25,
+        "src_files": 9,
+        "max_depth": 2,
+        "untested": 17,
+        "changed_py_files": 6
+      },
+      {
+        "sha": "f0d05a747f7a",
+        "tier": "MEDIUM",
+        "score": 33,
+        "downstream_defs": 12,
+        "src_files": 2,
+        "max_depth": 3,
+        "untested": 15,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "8b1acc044041",
+        "tier": "CRITICAL",
+        "score": 196,
+        "downstream_defs": 100,
+        "src_files": 13,
+        "max_depth": 6,
+        "untested": 91,
+        "changed_py_files": 3
+      },
+      {
+        "sha": "535f7b5c6cea",
+        "tier": "LOW",
+        "score": 11,
+        "downstream_defs": 2,
+        "src_files": 1,
+        "max_depth": 1,
+        "untested": 0,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "187118203197",
+        "tier": "LOW",
+        "score": 12,
+        "downstream_defs": 3,
+        "src_files": 1,
+        "max_depth": 1,
+        "untested": 3,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "94e7f471c4ed",
+        "tier": "MEDIUM",
+        "score": 23,
+        "downstream_defs": 2,
+        "src_files": 3,
+        "max_depth": 1,
+        "untested": 2,
+        "changed_py_files": 4
+      },
+      {
+        "sha": "d7f5bfd24166",
+        "tier": "CRITICAL",
+        "score": 135,
+        "downstream_defs": 81,
+        "src_files": 7,
+        "max_depth": 4,
+        "untested": 27,
+        "changed_py_files": 5
+      },
+      {
+        "sha": "6220c445c40a",
+        "tier": "CRITICAL",
+        "score": 115,
+        "downstream_defs": 85,
+        "src_files": 3,
+        "max_depth": 4,
+        "untested": 14,
+        "changed_py_files": 4
+      },
+      {
+        "sha": "edde2a069929",
+        "tier": "MEDIUM",
+        "score": 33,
+        "downstream_defs": 12,
+        "src_files": 2,
+        "max_depth": 3,
+        "untested": 1,
+        "changed_py_files": 1
+      },
+      {
+        "sha": "7f3cfaa12b28",
+        "tier": "HIGH",
+        "score": 63,
+        "downstream_defs": 15,
+        "src_files": 6,
+        "max_depth": 4,
+        "untested": 18,
+        "changed_py_files": 6
+      },
+      {
+        "sha": "57793b47657a",
+        "tier": "CRITICAL",
+        "score": 247,
+        "downstream_defs": 121,
+        "src_files": 18,
+        "max_depth": 6,
+        "untested": 93,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "41019e48bbf0",
+        "tier": "CRITICAL",
+        "score": 259,
+        "downstream_defs": 199,
+        "src_files": 8,
+        "max_depth": 4,
+        "untested": 34,
+        "changed_py_files": 8
+      },
+      {
+        "sha": "0c71e0f9cfa7",
+        "tier": "HIGH",
+        "score": 93,
+        "downstream_defs": 57,
+        "src_files": 4,
+        "max_depth": 4,
+        "untested": 31,
+        "changed_py_files": 1
+      },
+      {
+        "sha": "91e21836f667",
+        "tier": "LOW",
+        "score": 21,
+        "downstream_defs": 6,
+        "src_files": 1,
+        "max_depth": 3,
+        "untested": 0,
+        "changed_py_files": 2
+      }
+    ],
+    "control": [
+      {
+        "sha": "eb7b8f3699fb",
+        "tier": "CRITICAL",
+        "score": 286,
+        "downstream_defs": 259,
+        "src_files": 2,
+        "max_depth": 5,
+        "untested": 3,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "90a33ab2cedd",
+        "tier": "MEDIUM",
+        "score": 39,
+        "downstream_defs": 18,
+        "src_files": 2,
+        "max_depth": 3,
+        "untested": 11,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "23529b662793",
+        "tier": "HIGH",
+        "score": 90,
+        "downstream_defs": 36,
+        "src_files": 6,
+        "max_depth": 6,
+        "untested": 9,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "a816efe238ea",
+        "tier": "HIGH",
+        "score": 30,
+        "downstream_defs": 3,
+        "src_files": 4,
+        "max_depth": 1,
+        "untested": 7,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "5aa4c0b67549",
+        "tier": "LOW",
+        "score": 10,
+        "downstream_defs": 1,
+        "src_files": 1,
+        "max_depth": 1,
+        "untested": 1,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "1e331911a88f",
+        "tier": "CRITICAL",
+        "score": 152,
+        "downstream_defs": 68,
+        "src_files": 12,
+        "max_depth": 4,
+        "untested": 23,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "7119f40c9881",
+        "tier": "CRITICAL",
+        "score": 3284,
+        "downstream_defs": 2042,
+        "src_files": 204,
+        "max_depth": 6,
+        "untested": 865,
+        "changed_py_files": 404
+      },
+      {
+        "sha": "f9f9215d3e55",
+        "tier": "CRITICAL",
+        "score": 243,
+        "downstream_defs": 156,
+        "src_files": 12,
+        "max_depth": 5,
+        "untested": 29,
+        "changed_py_files": 8
+      },
+      {
+        "sha": "286e7d076cfb",
+        "tier": "HIGH",
+        "score": 53,
+        "downstream_defs": 29,
+        "src_files": 2,
+        "max_depth": 4,
+        "untested": 1,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "d270dd584e0a",
+        "tier": "CRITICAL",
+        "score": 75,
+        "downstream_defs": 60,
+        "src_files": 1,
+        "max_depth": 3,
+        "untested": 0,
+        "changed_py_files": 1
+      },
+      {
+        "sha": "bf5abf1bdced",
+        "tier": "HIGH",
+        "score": 78,
+        "downstream_defs": 39,
+        "src_files": 4,
+        "max_depth": 5,
+        "untested": 19,
+        "changed_py_files": 1
+      },
+      {
+        "sha": "85b52d22fd28",
+        "tier": "CRITICAL",
+        "score": 103,
+        "downstream_defs": 67,
+        "src_files": 3,
+        "max_depth": 6,
+        "untested": 5,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "08feaae5885f",
+        "tier": "LOW",
+        "score": 10,
+        "downstream_defs": 1,
+        "src_files": 1,
+        "max_depth": 1,
+        "untested": 2,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "0e7a45fca096",
+        "tier": "HIGH",
+        "score": 31,
+        "downstream_defs": 4,
+        "src_files": 4,
+        "max_depth": 1,
+        "untested": 6,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "0dd9d5ee5c30",
+        "tier": "MEDIUM",
+        "score": 16,
+        "downstream_defs": 1,
+        "src_files": 2,
+        "max_depth": 1,
+        "untested": 3,
+        "changed_py_files": 1
+      },
+      {
+        "sha": "d11b9ffcc0b1",
+        "tier": "CRITICAL",
+        "score": 200,
+        "downstream_defs": 98,
+        "src_files": 14,
+        "max_depth": 6,
+        "untested": 32,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "0de89b6f8d4d",
+        "tier": "MEDIUM",
+        "score": 24,
+        "downstream_defs": 3,
+        "src_files": 2,
+        "max_depth": 3,
+        "untested": 5,
+        "changed_py_files": 2
+      },
+      {
+        "sha": "6efc35b4fe30",
+        "tier": "CRITICAL",
+        "score": 118,
+        "downstream_defs": 43,
+        "src_files": 10,
+        "max_depth": 5,
+        "untested": 25,
+        "changed_py_files": 1
+      }
+    ]
+  },
+  "params": {
+    "max_depth": 6,
+    "seed": 42
+  }
+}

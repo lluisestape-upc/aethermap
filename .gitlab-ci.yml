@@ -1,0 +1,57 @@
+# AetherMap — blast-radius review on every merge request.
+#
+# Rebuilds the project's Orbit Knowledge Graph, traces the blast radius of the
+# MR's diff, then ACTS on the merge request:
+#   - posts the risk report as an MR note, with the impact-map PNG embedded
+#   - applies an `aethermap::<tier>` label
+#   - uploads the interactive HTML impact map as a browsable artifact
+#
+# Required CI/CD variable:
+#   AETHERMAP_TOKEN  — a project access token with the `api` scope.
+
+stages: [review]
+
+aethermap:
+  stage: review
+  image: python:3.12-slim
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  variables:
+    GIT_DEPTH: "0" # full history so the diff base SHA is reachable
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq git curl tar
+    # Install glab (GitLab CLI); it downloads & manages the Orbit local binary.
+    - |
+      ARCH="$(uname -m)"; case "$ARCH" in x86_64) ARCH=x86_64;; aarch64) ARCH=arm64;; esac
+      curl -sSL "https://gitlab.com/gitlab-org/cli/-/releases/permalink/latest/downloads/glab_$(uname -s)_${ARCH}.tar.gz" -o glab.tgz
+      tar -xzf glab.tgz && install -m 0755 bin/glab /usr/local/bin/glab
+    - glab auth login --hostname "$CI_SERVER_HOST" --token "$AETHERMAP_TOKEN"
+    - glab orbit local --yes version # download & verify the orbit binary
+    - pip install -e .
+  script:
+    # Index this project's code into the local Knowledge Graph.
+    - glab orbit local --yes index .
+    # Trace the MR's blast radius; render the interactive map + a PNG snapshot.
+    - |
+      python -m aethermap \
+        --diff "$CI_MERGE_REQUEST_DIFF_BASE_SHA" "$CI_COMMIT_SHA" \
+        --repo . \
+        --max-nodes 320 \
+        --html impact.html \
+        --png impact.png \
+        --json > review.json
+    - python -m aethermap --diff "$CI_MERGE_REQUEST_DIFF_BASE_SHA" "$CI_COMMIT_SHA" --repo . > review.md
+    # Embed the PNG snapshot at the top of the MR note via the uploads API.
+    - |
+      MD=$(glab api "projects/$CI_PROJECT_ID/uploads" -f "file=@impact.png" | python -c "import sys,json;print(json.load(sys.stdin)['markdown'])")
+      printf '%s\n\n' "$MD" | cat - review.md > note.md
+    - glab mr note "$CI_MERGE_REQUEST_IID" --message "$(cat note.md)"
+    # Apply the risk tier as a scoped label (aethermap::critical, ::high, ...).
+    - |
+      TIER=$(python -c "import json;print(json.load(open('review.json'))['risk']['tier'].lower())")
+      glab mr update "$CI_MERGE_REQUEST_IID" --label "aethermap::$TIER" || true
+  artifacts:
+    paths: [impact.html, impact.png, review.json]
+    expose_as: "AetherMap impact map"
+    when: always
+    expire_in: 30 days
