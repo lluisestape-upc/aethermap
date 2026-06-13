@@ -24,7 +24,8 @@ echo "----- review.md -----"; cat review.md; echo "---------------------"
 # 4. Best-effort: embed the impact-map PNG at the top of the note.
 cp review.md note.md
 if [ -f impact.png ]; then
-  MD=$(glab api "projects/$CI_PROJECT_ID/uploads" -f "file=@impact.png" 2>/dev/null \
+  MD=$(curl -s --header "PRIVATE-TOKEN: $AETHERMAP_TOKEN" --form "file=@impact.png" \
+        "$CI_API_V4_URL/projects/$CI_PROJECT_ID/uploads" \
         | python -c 'import sys,json;print(json.load(sys.stdin).get("markdown",""))' 2>/dev/null)
   if [ -n "${MD:-}" ]; then
     { printf '%s\n\n' "$MD"; cat review.md; } > note.md
