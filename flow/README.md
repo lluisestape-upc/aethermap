@@ -21,8 +21,13 @@ Set one CI/CD variable: `AETHERMAP_TOKEN` — a project access token with the
 
 When the project is provisioned with Orbit *remote*, the SDLC half of the graph
 lights up through [`../aethermap/remote.py`](../aethermap/remote.py): reviewers
-ranked by real merged-MR participation, and open vulnerabilities overlaid on
-the blast radius.
+ranked by real merge-request participation, and open vulnerabilities overlaid on
+the blast radius. Those queries are written in Orbit's official query DSL and
+**schema-validated** against [`../docs/orbit_remote_dsl.json`](../docs/orbit_remote_dsl.json)
+— see [`../examples/remote/`](../examples/remote/) (full ontology in
+[`../docs/orbit_remote_schema.json`](../docs/orbit_remote_schema.json)). The
+endpoint sits behind a per-user `knowledge_graph` feature flag; until it's
+enabled the adapter degrades gracefully to the local `git log` reviewer signal.
 
 ## 2. Agent skill (published to the AI Catalog)
 

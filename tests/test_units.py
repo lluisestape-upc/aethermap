@@ -211,5 +211,33 @@ class Snapshot(unittest.TestCase):
         self.assertEqual((w, h), (320, 200))
 
 
+class RemoteQueries(unittest.TestCase):
+    """The remote-graph query builders must be valid Orbit DSL."""
+
+    def setUp(self):
+        import importlib.util
+        import json
+        import os
+        if importlib.util.find_spec("jsonschema") is None:
+            self.skipTest("jsonschema not installed")
+        schema_path = os.path.join(os.path.dirname(__file__), "..", "docs", "orbit_remote_dsl.json")
+        if not os.path.exists(schema_path):
+            self.skipTest("DSL schema not present")
+        with open(schema_path, encoding="utf-8") as fh:
+            self.schema = json.load(fh)
+
+    def _validate(self, body):
+        import jsonschema
+        jsonschema.Draft202012Validator(self.schema).validate(body)
+
+    def test_reviewers_query_is_valid_dsl(self):
+        from aethermap.remote import build_reviewers_query
+        self._validate(build_reviewers_query("group/project", limit=5))
+
+    def test_vulnerabilities_query_is_valid_dsl(self):
+        from aethermap.remote import build_vulnerabilities_query
+        self._validate(build_vulnerabilities_query("group/project"))
+
+
 if __name__ == "__main__":
     unittest.main()
