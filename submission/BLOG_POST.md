@@ -101,6 +101,6 @@ pip install aethermap
 aethermap --diff main HEAD --repo . --html impact.html
 ```
 
-Repo (MIT): <!-- REPO_LINK --> · Demo video: <!-- VIDEO_LINK -->
+Repo (MIT): https://gitlab.com/gitlab-ai-hackathon/transcend/39151564 · Demo video: _(to add)_
 
 *AetherMap: see what your merge request really touches — before you click merge.*

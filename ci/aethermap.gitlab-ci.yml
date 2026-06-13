@@ -3,7 +3,7 @@
 # Usage in your .gitlab-ci.yml:
 #
 #   include:
-#     - remote: 'https://gitlab.com/<namespace>/aethermap/-/raw/main/ci/aethermap.gitlab-ci.yml'
+#     - remote: 'https://gitlab.com/gitlab-ai-hackathon/transcend/39151564/-/raw/main/ci/aethermap.gitlab-ci.yml'
 #
 # Then set one CI/CD variable: AETHERMAP_TOKEN (project access token, `api` scope).
 # Optional variables:
@@ -27,7 +27,7 @@ aethermap:
       tar -xzf glab.tgz && install -m 0755 bin/glab /usr/local/bin/glab
     - glab auth login --hostname "$CI_SERVER_HOST" --token "$AETHERMAP_TOKEN"
     - glab orbit local --yes version
-    - pip install --quiet aethermap || pip install --quiet git+https://gitlab.com/${CI_PROJECT_NAMESPACE}/aethermap.git
+    - pip install --quiet "aethermap @ git+https://gitlab.com/gitlab-ai-hackathon/transcend/39151564.git"
   script:
     - glab orbit local --yes index .
     - |

@@ -139,7 +139,7 @@ variable (project access token, `api` scope):
 
 ```yaml
 include:
-  - remote: 'https://gitlab.com/<namespace>/aethermap/-/raw/main/ci/aethermap.gitlab-ci.yml'
+  - remote: 'https://gitlab.com/gitlab-ai-hackathon/transcend/39151564/-/raw/main/ci/aethermap.gitlab-ci.yml'
 ```
 
 Every merge request then gets the note + embedded impact snapshot + risk label

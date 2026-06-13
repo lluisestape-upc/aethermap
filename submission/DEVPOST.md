@@ -116,6 +116,6 @@ GitLab Orbit · glab · DuckDB · Python (standard library only) · HTML5 Canvas
 
 ## Links
 
-- **Repository:** _(provisioned GitLab project — MIT)_
-- **Demo video:** _(YouTube/Vimeo, ≤3 min)_
-- **AI Catalog skill:** _(published `aethermap` skill)_
+- **Repository (MIT):** https://gitlab.com/gitlab-ai-hackathon/transcend/39151564
+- **Demo video:** _(YouTube/Vimeo, ≤3 min — to add)_
+- **AI Catalog skill:** _(publish `skills/aethermap` from the project, then link — to add)_
