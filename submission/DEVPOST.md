@@ -117,5 +117,6 @@ GitLab Orbit · glab · DuckDB · Python (standard library only) · HTML5 Canvas
 ## Links
 
 - **Repository (MIT):** https://gitlab.com/gitlab-ai-hackathon/transcend/39151564
+- **AI Catalog agent:** https://gitlab.com/explore/ai-catalog/agents/1011003/ — a public, Orbit-powered Duo agent (queries the Knowledge Graph live via the `Orbit: Query Graph` tool and posts its review with `Create Merge Request Note`)
+- **In-repo skill:** [`skills/aethermap/SKILL.md`](../skills/aethermap/SKILL.md) (Agent Skills spec)
 - **Demo video:** _(YouTube/Vimeo, ≤3 min — to add)_
-- **AI Catalog skill:** _(publish `skills/aethermap` from the project, then link — to add)_
