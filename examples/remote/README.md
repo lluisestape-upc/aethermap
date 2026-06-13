@@ -13,10 +13,12 @@ full ontology is in [`../../docs/orbit_remote_schema.json`](../../docs/orbit_rem
 | [`reviewers_in_project.json`](reviewers_in_project.json) | aggregation | Who reviews/authors this project's MRs the most? (real ownership signal) |
 | [`vulnerabilities_in_project.json`](vulnerabilities_in_project.json) | traversal | Which open vulnerabilities live in this project? (overlay on the blast radius) |
 
-Run one once your namespace has the Knowledge Graph enabled:
+Each file is a full, runnable query envelope (`{"query": …, "response_format": "raw"}`).
+Run one once your namespace has the Knowledge Graph enabled (verified live —
+returns `rc=0`; rows populate once the project is indexed):
 
 ```bash
-cat examples/remote/reviewers_in_project.json | glab orbit remote query -
+cat examples/remote/reviewers_in_project.json | glab orbit remote query - --format raw
 ```
 
 This is what makes AetherMap *Orbit*, not a static analyzer: the local graph

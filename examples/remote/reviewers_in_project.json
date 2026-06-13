@@ -1,62 +1,19 @@
 {
-  "query_type": "aggregation",
-  "nodes": [
-    {
-      "id": "u",
-      "entity": "User",
-      "columns": [
-        "id",
-        "username",
-        "name"
-      ]
-    },
-    {
-      "id": "mr",
-      "entity": "MergeRequest"
-    },
-    {
-      "id": "p",
-      "entity": "Project",
-      "filters": {
-        "full_path": "gitlab-ai-hackathon/transcend/39151564"
-      }
-    }
-  ],
-  "relationships": [
-    {
-      "type": [
-        "REVIEWER",
-        "APPROVED",
-        "AUTHORED"
-      ],
-      "from": "u",
-      "to": "mr",
-      "direction": "outgoing"
-    },
-    {
-      "type": "IN_PROJECT",
-      "from": "mr",
-      "to": "p",
-      "direction": "outgoing"
-    }
-  ],
-  "aggregations": [
-    {
-      "function": "count",
-      "target": "mr",
-      "alias": "mr_count"
-    }
-  ],
-  "group_by": [
-    {
-      "kind": "node",
-      "node": "u",
-      "alias": "user"
-    }
-  ],
-  "aggregation_sort": {
-    "column": "mr_count",
-    "direction": "DESC"
+  "query": {
+    "query_type": "aggregation",
+    "nodes": [
+      {"id": "u", "entity": "User", "columns": ["id", "username", "name"]},
+      {"id": "mr", "entity": "MergeRequest"},
+      {"id": "p", "entity": "Project", "filters": {"full_path": "aethermap1/aethermap"}}
+    ],
+    "relationships": [
+      {"type": ["REVIEWER", "APPROVED", "AUTHORED"], "from": "u", "to": "mr", "direction": "outgoing"},
+      {"type": "IN_PROJECT", "from": "mr", "to": "p", "direction": "outgoing"}
+    ],
+    "aggregations": [{"function": "count", "target": "mr", "alias": "mr_count"}],
+    "group_by": [{"kind": "node", "node": "u", "alias": "user"}],
+    "aggregation_sort": {"column": "mr_count", "direction": "DESC"},
+    "limit": 10
   },
-  "limit": 10
+  "response_format": "raw"
 }

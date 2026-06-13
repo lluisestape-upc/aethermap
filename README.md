@@ -11,6 +11,10 @@ as an **interactive impact map**.
 
 > Built for the GitLab **Transcend Hackathon** (Showcase Track).
 
+**Live:** [published AI Catalog agent](https://gitlab.com/explore/ai-catalog/agents/1011003/) ·
+[AetherMap reviewing a real merge request](https://gitlab.com/aethermap1/aethermap/-/merge_requests/1)
+(CI-posted impact map + `aethermap::medium` risk label).
+
 ---
 
 ## The problem

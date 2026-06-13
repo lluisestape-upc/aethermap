@@ -1,24 +1,22 @@
 """Orbit *remote* signals - the SDLC half of the Knowledge Graph.
 
 Orbit Local covers the code graph (CALLS/EXTENDS). The remote Knowledge Graph
-on a provisioned GitLab project also holds the SDLC entities - merge requests,
-reviewers, pipelines, vulnerabilities - across six ontology domains. This
-adapter fuses both halves so AetherMap can answer questions a static analyzer
-never could:
+on a provisioned/Knowledge-Graph-enabled namespace also holds the SDLC entities
+- merge requests, reviewers, pipelines, vulnerabilities - across six ontology
+domains. This adapter fuses both halves so AetherMap can answer questions a
+static analyzer never could:
 
   - reviewers ranked by real merge-request participation (REVIEWER / APPROVED /
     AUTHORED edges to MergeRequest), not just `git log`
   - open vulnerabilities overlaid on the blast radius
 
 Queries are expressed in Orbit's official query DSL and run through
-`glab orbit remote query`. The exact query bodies are schema-validated against
-`docs/orbit_remote_dsl.json` (see `examples/remote/`). Everything degrades
-gracefully: when the `knowledge_graph` endpoint is unavailable (HTTP 404 until
-the per-user feature flag is enabled), every call returns empty and the caller
-falls back to local heuristics.
-
-EXPERIMENTAL - the query *shapes* are validated offline; live execution needs a
-Knowledge-Graph-enabled namespace.
+`glab orbit remote query - --format raw`. The request body is the documented
+envelope `{"query": <DSL object>, "response_format": "raw"}`; the inner DSL
+object is schema-validated against `docs/orbit_remote_dsl.json` (see
+`examples/remote/`). The endpoint sits behind a per-user `knowledge_graph`
+feature flag; when it is unavailable, or the namespace isn't indexed yet, every
+call returns empty and the caller falls back to local heuristics.
 """
 from __future__ import annotations
 
@@ -30,16 +28,11 @@ from pathlib import Path
 
 from .reviewers import Reviewer
 
-# `glab orbit remote` exit codes (from its --help).
-EXIT_UNAVAILABLE = 2  # 404 - feature flag off
-EXIT_UNAUTHENTICATED = 3
-EXIT_ACCESS_DENIED = 4
-
 _DSL_SCHEMA = Path(__file__).resolve().parent.parent / "docs" / "orbit_remote_dsl.json"
 
 
 class RemoteUnavailable(RuntimeError):
-    """The remote Knowledge Graph endpoint is not usable for this user/project."""
+    """The remote Knowledge Graph endpoint is not usable for this user/namespace."""
 
 
 def _glab() -> "str | None":
@@ -51,18 +44,16 @@ def remote_available() -> bool:
     exe = _glab()
     if not exe:
         return False
-    # `status` is service-level; `graph-status` exercises the user-scoped,
-    # flag-gated path - that is the one that must work for queries.
     r = subprocess.run([exe, "orbit", "remote", "status"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace")
-    return r.returncode == 0 and '"status":"healthy"' in (r.stdout or "")
+    return r.returncode == 0 and "healthy" in (r.stdout or "").lower()
 
 
-def validate_query(body: dict) -> None:
-    """Best-effort offline validation against the bundled DSL JSON Schema.
+def validate_query(query: dict) -> None:
+    """Best-effort offline validation of the inner DSL object against the schema.
 
-    No-op if `jsonschema` or the schema file is unavailable, so the package
-    keeps zero hard runtime dependencies.
+    No-op if `jsonschema` or the schema file is unavailable, keeping the package
+    free of hard runtime dependencies.
     """
     try:
         import jsonschema  # type: ignore
@@ -71,17 +62,24 @@ def validate_query(body: dict) -> None:
     if not _DSL_SCHEMA.exists():
         return
     schema = json.loads(_DSL_SCHEMA.read_text(encoding="utf-8"))
-    jsonschema.Draft202012Validator(schema).validate(body)
+    jsonschema.Draft202012Validator(schema).validate(query)
 
 
-def run_query(body: dict) -> "list[dict]":
-    """Validate, execute via `glab orbit remote query -`, return result rows."""
+def run_query(query: dict) -> dict:
+    """Execute an Orbit DSL query against the remote graph; return the `result`.
+
+    `query` is the inner DSL object (``{"query_type": ..., ...}``). It is wrapped
+    in the documented envelope and sent with ``--format raw`` so the server
+    returns JSON. Returns the ``result`` object (with ``nodes`` / ``edges`` /
+    ``rows``), or raises `RemoteUnavailable`.
+    """
     exe = _glab()
     if not exe:
         raise RemoteUnavailable("glab not found")
-    validate_query(body)
+    validate_query(query)
+    body = {"query": query, "response_format": "raw"}
     proc = subprocess.run(
-        [exe, "orbit", "remote", "query", "-"],
+        [exe, "orbit", "remote", "query", "-", "--format", "raw"],
         input=json.dumps(body), capture_output=True, text=True,
         encoding="utf-8", errors="replace",
     )
@@ -92,24 +90,12 @@ def run_query(body: dict) -> "list[dict]":
     try:
         payload = json.loads(proc.stdout)
     except json.JSONDecodeError:
-        return []
-    return _rows(payload)
-
-
-def _rows(payload) -> "list[dict]":
-    """Normalize the various result envelopes to a list of row dicts."""
-    if isinstance(payload, list):
-        return [r for r in payload if isinstance(r, dict)]
-    if isinstance(payload, dict):
-        for key in ("rows", "results", "data", "nodes", "records"):
-            val = payload.get(key)
-            if isinstance(val, list):
-                return [r for r in val if isinstance(r, dict)]
-    return []
+        return {}
+    return payload.get("result", payload)
 
 
 # --------------------------------------------------------------------------- #
-# Query builders (mirror examples/remote/*.json, schema-validated)
+# Query builders (inner DSL objects; schema-validated; see examples/remote/)
 # --------------------------------------------------------------------------- #
 def build_reviewers_query(project: str, limit: int = 10) -> dict:
     return {
@@ -151,7 +137,7 @@ def build_vulnerabilities_query(project: str, limit: int = 100) -> dict:
 # --------------------------------------------------------------------------- #
 def _pluck(row: dict, *keys: str):
     for k in keys:
-        if k in row and row[k] not in (None, ""):
+        if isinstance(row, dict) and k in row and row[k] not in (None, ""):
             return row[k]
     return None
 
@@ -159,18 +145,21 @@ def _pluck(row: dict, *keys: str):
 def suggest_reviewers_remote(project: str, limit: int = 3) -> "list[Reviewer]":
     """Most active reviewers/authors on the project's merge requests."""
     try:
-        rows = run_query(build_reviewers_query(project, limit=limit))
+        result = run_query(build_reviewers_query(project, limit=limit))
     except RemoteUnavailable:
         return []
+    rows = result.get("rows") or result.get("nodes") or []
     reviewers: "list[Reviewer]" = []
     for row in rows:
         user = row.get("user") if isinstance(row.get("user"), dict) else row
         name = _pluck(user, "name", "username") or _pluck(row, "name", "username")
         count = _pluck(row, "mr_count", "count") or 0
         if name:
-            reviewers.append(Reviewer(name=str(name),
-                                      email=str(_pluck(user, "public_email", "email") or ""),
-                                      commits=int(count) if str(count).isdigit() else 0))
+            reviewers.append(Reviewer(
+                name=str(name),
+                email=str(_pluck(user, "public_email", "email") or ""),
+                commits=int(count) if str(count).isdigit() else 0,
+            ))
     return reviewers[:limit]
 
 
@@ -184,11 +173,12 @@ class Vulnerability:
 
 def open_vulnerabilities(project: str) -> "list[Vulnerability]":
     try:
-        rows = run_query(build_vulnerabilities_query(project))
+        result = run_query(build_vulnerabilities_query(project))
     except RemoteUnavailable:
         return []
+    nodes = result.get("nodes") or result.get("rows") or []
     vulns: "list[Vulnerability]" = []
-    for row in rows:
+    for row in nodes:
         loc = row.get("location")
         if isinstance(loc, str):
             try:

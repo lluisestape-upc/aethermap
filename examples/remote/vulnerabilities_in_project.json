@@ -1,41 +1,16 @@
 {
-  "query_type": "traversal",
-  "nodes": [
-    {
-      "id": "v",
-      "entity": "Vulnerability",
-      "columns": [
-        "id",
-        "title",
-        "severity",
-        "state",
-        "report_type"
-      ],
-      "filters": {
-        "state": {
-          "op": "in",
-          "value": [
-            "detected",
-            "confirmed"
-          ]
-        }
-      }
-    },
-    {
-      "id": "p",
-      "entity": "Project",
-      "filters": {
-        "full_path": "gitlab-ai-hackathon/transcend/39151564"
-      }
-    }
-  ],
-  "relationships": [
-    {
-      "type": "IN_PROJECT",
-      "from": "v",
-      "to": "p",
-      "direction": "outgoing"
-    }
-  ],
-  "limit": 100
+  "query": {
+    "query_type": "traversal",
+    "nodes": [
+      {"id": "v", "entity": "Vulnerability",
+       "columns": ["id", "title", "severity", "state", "report_type", "location"],
+       "filters": {"state": {"op": "in", "value": ["detected", "confirmed"]}}},
+      {"id": "p", "entity": "Project", "filters": {"full_path": "aethermap1/aethermap"}}
+    ],
+    "relationships": [
+      {"type": "IN_PROJECT", "from": "v", "to": "p", "direction": "outgoing"}
+    ],
+    "limit": 100
+  },
+  "response_format": "raw"
 }
